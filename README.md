@@ -21,6 +21,7 @@ Technical writing on backend engineering, resilience patterns, and observability
 
 ## AI
 
+- [herdr-drowned-bells](https://github.com/ibrohhm/herdr-drowned-bells) — Pixel-art layout for the Herdr app that turns AI coding agents into a ghost pirate crew
 - [agent-team](https://github.com/ibrohhm/agent-team) — Multi-agent team collaboration
 - [jira-implementer](https://github.com/ibrohhm/jira-implementer) — AI agent that implements Jira tickets
 - [telegram-claude-bot](https://github.com/ibrohhm/telegram-claude-bot) — Telegram bot powered by Claude AI

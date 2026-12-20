@@ -12,6 +12,7 @@ export interface Project {
 export const categories: Category[] = ['AI', 'Back end', 'Front end'];
 
 export const projects: Project[] = [
+	{ name: 'herdr-drowned-bells', url: 'https://github.com/ibrohhm/herdr-drowned-bells', description: 'Pixel-art layout for the Herdr app that turns AI coding agents into a ghost pirate crew', category: 'AI', featured: true },
 	{ name: 'agent-team', url: 'https://github.com/ibrohhm/agent-team', description: 'Multi-agent team collaboration', category: 'AI', featured: true, article: 'building-an-autonomous-agent-team' },
 	{ name: 'jira-implementer', url: 'https://github.com/ibrohhm/jira-implementer', description: 'AI agent that implements Jira tickets', category: 'AI' },
 	{ name: 'telegram-claude-bot', url: 'https://github.com/ibrohhm/telegram-claude-bot', description: 'Telegram bot powered by Claude AI', category: 'AI' },

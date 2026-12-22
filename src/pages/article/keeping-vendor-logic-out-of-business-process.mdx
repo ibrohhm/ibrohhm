@@ -1,0 +1,154 @@
+---
+layout: ../../layouts/ArticleLayout.astro
+title: "From a month to a week: keeping vendor logic out of our business process"
+description: "Every vendor we integrated left a piece of itself in our code. Here's how we moved those pieces out, what it cost us, and why adding one more vendor no longer feels risky."
+tags: [Go, Design Patterns, Integration]
+createdAt: "2026-12-22"
+---
+
+import PlantUML from '../../components/PlantUML.astro';
+
+Our service sells bills and top-ups, such as electricity, mobile credit and e-wallet balance, through external vendors. They all do the same job for us, but each one has its own API, with different auth, request formats, callbacks and error codes.
+
+Adding a new vendor used to take us about a month. The new vendor wasn't the hard part. The hard part was everything we already had: finding where the other vendors lived in our code, and making sure we didn't break them.
+
+## The vendor logic was everywhere
+
+Our business process is simple to describe: a customer checks the price (an inquiry), places an order, and gets a result. That process doesn't change when we add a vendor.
+
+Our code said otherwise. Vendor logic was mixed into the inquiry flow, the order flow, and every other place where we integrate with a vendor. A simplified version looked like this:
+
+```go
+switch order.VendorCode {
+case VendorA:
+	// sign the request with HMAC, "00" means success
+case VendorB:
+	// send a bearer token, "SUCCESS" means success
+}
+```
+
+With two or three vendors, this was fine. We could keep all of it in our heads.
+
+But the vendors kept coming, and each one made the next one harder. Before we could add anything, we had to trace the logic of every existing vendor, through every flow, and hope we had found it all. Miss one place, and you find out in production.
+
+That was the stressful part. The code wasn't difficult, but we were never sure we had seen all of it. Every new vendor came with the same questions:
+
+- *What did we forget this time?*
+- *Is there another flow that checks for this vendor?*
+- *Will this change break a vendor that already works?*
+- *If something fails tonight, will we know where to look?*
+
+<figure style="margin: 2rem 0">
+	<img src="/images/adding-one-more-vendor-meme.webp" alt="Meme captioned Adding one more vendor: a painting of a tired writer at a crowded desk, eyes closed, one hand on his forehead and a pen in the other." width="644" height="497" style="height: auto; margin: 0 auto; border-radius: 8px" />
+	<figcaption style="margin-top: 0.75rem; font-size: 0.875rem; text-align: center; color: var(--color-muted)">Painting: Leonid Pasternak, *The Passion of Creation*, 1892</figcaption>
+</figure>
+
+## Our rules, their rules
+
+When we looked at why it felt so heavy, we saw that the number of vendors only made the real problem visible: two kinds of rules living in the same place.
+
+- **Our rules:** what an order is, when it counts as successful, and what happens after it fails.
+- **The vendor's rules:** how to sign a request, what the fields are called, and what their error codes mean.
+
+Take an order that is still waiting for a result. One vendor says `"68"`, another says `"PENDING"`. That's their rule. Waiting for the final result before we refund the customer is our rule.
+The first can be different for every vendor. The second should be written once.
+
+Our rules should change when our business changes. The vendor's rules change when the vendor decides to change them.
+When both live in the same function, every vendor's decision becomes a change to our business process.
+
+## Moving the vendor logic out
+
+So we separated them. The business process keeps our rules, each vendor's rules move into an adapter, and a factory connects the two.
+
+<PlantUML code={`
+@startuml
+left to right direction
+
+rectangle "Business process" as business
+rectangle "Vendor factory" as factory
+rectangle "Vendor A adapter" as a
+rectangle "Vendor B adapter" as b
+rectangle "Vendor C adapter" as c
+
+business --> factory
+factory --> a
+factory --> b
+factory --> c
+@enduml
+`} />
+
+We started by describing only what our business needs from any vendor. Simplified, it looks like this:
+
+```go
+type Vendor interface {
+	Inquiry(context.Context, InquiryRequest) (*InquiryResponse, error)
+	Order(context.Context, OrderRequest) (*OrderResponse, error)
+	CheckStatus(context.Context, StatusRequest) (*StatusResponse, error)
+}
+```
+
+The adapter speaks the vendor's language on one side and ours on the other. This is where `"68"` stops being our problem:
+
+```go
+func (a *VendorA) toStatus(code string) Status {
+	switch code {
+	case "00":
+		return StatusSuccess
+	case "68":
+		return StatusPending
+	default:
+		return StatusUnknown
+	}
+}
+```
+
+The `switch` is still there, but now it's about one vendor, in one place. The factory picks the right adapter, and the order flow doesn't need to know how that vendor works:
+
+```go
+vendor, err := factory.Get(order.VendorCode)
+if err != nil {
+	return err
+}
+
+res, err := vendor.Order(ctx, req)
+```
+
+None of this is new. It's an **adapter** for each vendor and a **factory** that picks the right one, a simpler cousin of the [Factory Method](https://refactoring.guru/design-patterns/factory-method).
+
+What matters is the rule behind it: the business process shouldn't mention any vendor by name.
+
+## Months of careful moving
+
+We didn't move everything at once. We built the new flow as a v2, split the work into small chunks, and started with a pilot: the easiest business flow and the easiest vendor.
+
+It still took us months, and testing was painful. The vendors we already had were serving real customers, so we had to check that each one still worked.
+
+Some costs stay after the migration. There are more files, and one more step to follow when you read the code for the first time. Vendors also don't fit one interface perfectly. When one behaves differently, it's tempting to add a special case to the business process, and that's how the old problem comes back.
+
+With one vendor, I wouldn't do this. A direct call is easier to read. Even two or three can be fine. The extra work starts to pay off when vendors keep coming and you can no longer keep all of them in your head.
+
+## Hard work bears fruit
+
+**Adding a new vendor is only about the new vendor.** We read their docs, write their adapter, and connect it. We don't have to go through the logic of the existing vendors first, because we're not touching it. Onboarding went from about a month to about a week.
+
+**Changing an existing vendor is easier too.** When a vendor changes a field or adds an error code, we know where to go: its adapter. We make the change there and test that vendor, without worrying that we broke another one.
+
+The question "will this change break a vendor that already works?" used to come with every new vendor. Now it rarely comes up.
+
+<figure style="margin: 2rem 0">
+	<img src="/images/nothing-broke-right-meme.webp" alt="Meme captioned Nothing broke... right?: a man in a suit with a tense, awkward smile." width="550" height="455" style="height: auto; margin: 0 auto; border-radius: 8px" />
+</figure>
+
+## Then AI could help
+
+With vendor logic separated and one shared interface, onboarding became a clear task: read the vendor's docs and write an adapter like the ones we already have.
+
+AI can help with that. It reads the docs and writes the first version, and we review it. We had to prepare the skill first, so it knows our interface and which files to touch. Now onboarding takes less than a week.
+
+But the clean pattern had to come first. Without it, AI would have the same problem we had: not knowing what it missed.
+
+## Conclusion
+
+The factory didn't make our vendors simpler. They still have different auth, formats and error codes. But it gave those differences a place to live, away from the process our customers depend on.
+
+Vendors will keep coming, and they will keep changing. Our business process shouldn't have to change with them.

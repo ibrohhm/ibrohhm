@@ -9,9 +9,10 @@ interface Props {
 	ogType?: string;
 	bodyClass?: string;
 	monoFont?: boolean;
+	noindex?: boolean;
 }
 
-const { title, description, ogType = 'website', bodyClass = 'bg-grid', monoFont = false } = Astro.props;
+const { title, description, ogType = 'website', bodyClass = 'bg-grid', monoFont = false, noindex = false } = Astro.props;
 const pageTitle = title ?? 'Astro Basics';
 const pageDescription = description ?? 'Software engineer — portfolio and technical writing.';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://syarifibrohim.me');
@@ -25,6 +26,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://syarifib
 		<meta name="generator" content={Astro.generator} />
 		<title>{pageTitle}</title>
 		<meta name="description" content={pageDescription} />
+		{noindex && <meta name="robots" content="noindex, nofollow" />}
 		<link rel="canonical" href={canonicalURL} />
 		<meta property="og:type" content={ogType} />
 		<meta property="og:title" content={pageTitle} />

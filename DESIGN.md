@@ -134,6 +134,9 @@ Flat by default. No drop shadows. Depth comes from the surface/paper contrast (s
 ### Blockquote
 - **Style:** Italic, muted ink color, no border, no background tint. A quiet aside, not a callout box.
 
+### Highlight
+- **Style:** `<mark>` in article text: Orange at 30% behind normal text colour, 4px radius. One or two per section at most, for key sentences.
+
 ### Diagrams (PlantUML) & Formula
 - **PlantUML:** Rendered server-side at build time (via `plantuml-encoder` + a public render endpoint), inlined as static SVG — no client-side dependency. Centered, no border/shadow.
 - **Formula:** Centered, larger type (1.5rem), Surface background, used sparingly for a single equation-like statement (e.g. `pending requests = rate × duration`) — not for general emphasis.

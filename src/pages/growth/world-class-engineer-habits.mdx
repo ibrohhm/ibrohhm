@@ -1,0 +1,179 @@
+---
+layout: ../../layouts/ArticleLayout.astro
+title: "5 Things World Class Software Engineers Do That You Don’t"
+description: "Great engineers differ by habits, not talent."
+source: "https://www.youtube.com/watch?v=i8xSpSwm-90"
+tags: [Career, Habits]
+createdAt: "2026-12-22"
+---
+
+import OutputCompare from '../../components/OutputCompare.astro';
+import ScaleSteps from '../../components/ScaleSteps.astro';
+import SolutionRange from '../../components/SolutionRange.astro';
+
+*You work hard, you code well, so why do other engineers keep pulling ahead of you?
+They get trusted with bigger problems, they grow faster, and they get promoted while you wait.
+And here's the frustrating part: they are not smarter than you.*
+
+The real difference between good and great engineers comes down to a handful of copyable habits, not raw talent.
+
+These are my notes from [this video](https://www.youtube.com/watch?v=i8xSpSwm-90). "The speaker" below is the person presenting it.
+
+## At a glance
+
+1. **Measure growth in months**, not years
+2. **Be an amplifier**, not an oracle
+3. **Customer outcomes** over technical complexity
+4. **Scale for the next order of magnitude**, not infinity
+5. **Use your failure** as a tool
+6. **Master reinvention** (one more)
+
+## 1. Measure growth in months, not years
+
+> I think people wait until they are not getting promoted to realize, oh, I'm not growing. I think that's a very lagging indicator. The way I could tell I was not growing was by asking myself, what did I do this month that I couldn't do last month?\
+> — Kun Chen, former L8 engineer at Meta, Microsoft and Atlassian
+
+Most engineers get the pace wrong in one of two ways:
+
+- **Too slow:** one meaningful skill a year.
+- **Too scattered:** jumping on every new framework and AI tool, always learning but staying shallow.
+
+The sweet spot is one new capability a month.
+Notice the verb: <mark>"What can I **do**?" is a much higher bar than "What do I **know**?" because knowledge expires, but a capability you can put to work does not.</mark>
+
+At the start of each month, write one sentence: "By the end of this month, I'll be able to …" Then finish it with something concrete.
+It shouldn't be something like "learn Kubernetes". That's a topic, not a capability.
+What will you be able to do? Deploy an application? Diagnose a production issue? Design a system that you couldn't design before?
+
+That's 12 changes a year, and each one lets you do something you couldn't do before.
+After a year, you'll have 12 tangible things you can point to that represent your growth.
+And once you start growing deliberately, the next question is what happens to everyone else around you.
+
+## 2. Be an amplifier, not an oracle
+
+Michael Novati went from intern to principal engineer at Meta in 6 years, which is an absurd pace.
+He did it largely by being what he calls the "coding machine". He kept the whole codebase in his head, and he shipped at a volume that almost nobody else could match.
+Then he hit a wall.
+
+> There's only so much one person can do themselves. The coding machine is a lone-wolf kind of thing.\
+> — Michael Novati
+
+When Meta pushed him towards the next level, the feedback wasn't "code more". It was about broadening his influence.
+So he organised a company-wide code health summit and pulled a dozen people doing hard migration work into one room. That's what earned him his path up.
+Raw individual output has a ceiling, so the only way past it runs through other people.
+
+<OutputCompare />
+
+Don't install yourself as an oracle. World-class engineers are amplifiers, not oracles.
+You want to be an **improver**, not an **approver**, because software is a team sport.
+Your value isn't only what you can personally solve. It includes what happens to the people around you.
+
+Helping people level up is one of the few true win-win-wins at your job:
+
+- **They** get better.
+- **The company** gets a more skilled employee.
+- **You** get credit for scaling past your own two hands.
+
+<mark>But amplifying a team only matters if you're solving the right problem in the first place.</mark>
+
+## 3. Customer outcomes over technical complexity
+
+Christopher Brown, a distinguished engineer at Nvidia, tells a story from AWS. The engineers had designed something sophisticated and wanted customers to see that structure.
+Jeff Bezos pushed back hard.
+
+> No, no, no. This is too complicated. It needs to be "get object, put object", and it needs to be redundant, and it needs to be fast.\
+> — Jeff Bezos, as told by Christopher Brown
+
+<p><mark>World-class engineers put customer outcomes over technical complexity. They absorb the messy internals as their own problem, so the person on the other side of the interface gets something simple.</mark></p>
+
+The speaker saw the same at Prime Video. Playback can break in about a thousand ways, and it took a lot of log digging and resilience work just to make the play button work.
+It wasn't the most exciting work, but customers don't care how clever the architecture is. They care whether the video plays.
+
+Next time you choose what to work on, ask: **"If I solve this perfectly, what gets better for the customer?"** Pick the work with a clear answer.
+
+That leads to another question: how much engineering is enough?
+
+## 4. Scale for the next order of magnitude, not infinity
+
+Every team argues about the quick solution versus the right one. It's a false choice, because there's no single level of right.
+
+<SolutionRange />
+
+> <mark>A really good solution to the wrong problem is worse than doing nothing.</mark>\
+> — Michael Novati
+
+One common wrong problem is the imaginary one: scale you don't have and may never get.
+
+At Amazon, the speaker met a team planning months of work on extensible schemas and multi-region failover, enough for thousands of requests per second.
+They weren't at one request per second yet. What they needed was one new region and a couple of features.
+
+The speaker didn't tell them to cut corners. Instead, they got the team to decide which dimension really had to scale, and to do just enough there.
+
+<ScaleSteps />
+
+On your next design, ask: <mark>**"What is the next realistic level of scale, and what specifically breaks when we get there?"**</mark>
+
+Even world-class engineers get that wrong sometimes. The difference is what they do next.
+
+## 5. Use your failure as a tool
+
+Carlos Argüelles is a senior principal engineer who has worked at Microsoft, Amazon and Google.
+Early in his Amazon career, he was a tester, and he made the call to skip load testing on a component before Black Friday.
+
+You can guess what happened. On the biggest shopping day of the year, when the traffic hit, the component fell over and took down the database. It was an 8-hour outage.
+
+Carlos walked into his director's office expecting to be fired. Instead, his director said:
+
+> Well, that's enough of that. How are you going to prevent this from ever happening again?
+
+Carlos spent the next months building generic load testing infrastructure, because he realised other teams were skipping load tests for the exact same reasons he had.
+That tool became TPS Generator, and Amazon and AWS run load tests on it for pretty much every deployment pipeline to this day.
+
+World-class engineers treat failure as a tool. They refuse to waste the opportunity to learn from it.
+
+> A lot of career growth is dependent on the story that you tell.\
+> — Carlos Argüelles
+
+His story was simple: "We skipped the load tests and caused an outage. We built the infrastructure and educated the company to prevent the next one."
+He carries that stance into the interviews he runs now: <mark>"I don't care that you failed, I care what you did after the failure."</mark>
+
+- **An average engineer** immediately fixes the problem and hopes nobody remembers who caused it.
+- **A world-class engineer** asks, "What can I change so nobody ever makes this mistake again? What can we learn from this?"
+
+So the next time something breaks on you, don't stop at "How can we fix this as quickly as possible?" Ask: **"What can I build so the whole team never has to learn this the hard way?"** Then tell the story.
+
+Carlos didn't just survive his worst failure. He turned it into the thing that made his career.
+
+## 6. Master reinvention
+
+Carlos has completely rebuilt himself three times, at Microsoft, Amazon and Google. He explained why:
+
+> Whatever you learn right now, there is a decay to the value of what you've learned. You have to have this mindset of embracing new things and learning from them.\
+> — Carlos Argüelles
+
+Knowledge expires, and AI is shortening its shelf life faster than ever. World-class engineers master reinvention.
+
+Over nearly 20 years, the speaker watched the job they were hired to do disappear out from under them at least six times.
+The tools changed and the problems changed. Products got shelved and languages fell out of favour.
+Every time, the people who thrived were the ones who could become useful in a new domain they didn't understand yet.
+
+<p><mark>So the deepest skill isn't any specific tool or language. It's <strong>meta learning</strong>: how quickly you can adapt and become useful in territory you've never seen.</mark></p>
+
+- That's why Kun's monthly question matters.
+- That's why Carlos could turn a disaster into infrastructure.
+- That's why Michael could evolve from coding machine to delivering through others.
+
+## Takeaway
+
+Every one of these engineers treats their current version of themselves as temporary.
+The best don't know everything. They constantly learn how to keep becoming someone new.
+
+None of these habits come down to raw talent. They're behaviours, and in the end, you are what you do.
+
+{/* Uncomment and finish:
+## What I'll try
+
+By the end of January 2027, I'll be able to ...
+
+**Did it work?** (add 2 lines a month later)
+*/}

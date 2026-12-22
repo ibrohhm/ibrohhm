@@ -28,8 +28,16 @@ Defined in `src/styles/global.css` (`.bg-grid`, optional `.bg-grid-fade`), appli
 - Content column is `min(760px, 100% - 40px)`; article body is `min(680px, 100% - 40px)`.
 - Article data comes from `src/lib/articles.ts` (`getArticles()`, `formatDate()`). It parses frontmatter from the raw `.mdx` source on purpose: importing the MDX modules from a layout they use causes an import cycle. Optional frontmatter `buildsOn: <slug>` shows a "Builds on" link in the article byline.
 - Article pages get their H1, standfirst (description), byline and Previous/Next links (newest-first order: Next is the older article) from `ArticleLayout.astro`. Do not add a `# Title` line inside the `.mdx` body.
-- Article components: `LineChart.astro` draws one series, or two when given `compare` (dashed plum) plus `label`/`color` for the main line and a legend. `CircuitStates.astro` is the Closed/Open/Half-open diagram used in the circuit breaker article.
+- Article components: `LineChart.astro` draws one series, or two when given `compare` (dashed plum) plus `label`/`color` for the main line and a legend. `CircuitStates.astro` is the Closed/Open/Half-open diagram used in the circuit breaker article. `OutputCompare.astro` is the illustrative two-bar figure (no values) in the world-class engineer habits note. `ScaleSteps.astro` is the 1 → 1,000 → 10,000 → infinity figure in the same note. `SolutionRange.astro` is the quick-versus-right range in the same note.
 - Project data lives in `src/data/projects.ts`. `/projects` lists every project grouped by `category`. `featured: true` puts a project in "Things I've built" on the homepage; `article: <slug>` adds a related-article link.
+
+## Unlisted Notes
+
+`/technical` and `/growth` are reachable only by URL: never link them from the header, footer, homepage or `/articles`. They link to each other and carry a `noindex` tag. Unlisted is not private.
+
+- Add a note as `src/pages/technical/<slug>.mdx` or `src/pages/growth/<slug>.mdx` with `ArticleLayout.astro` and the article frontmatter, plus optional `source: <url>` for the "Source ↗" byline link. Files starting with `_` are drafts and are not built.
+- End every growth note with `## What I'll try`: one dated sentence, "By the end of <month>, I'll be able to ...". A month later, add a two-line `**Did it work?**` under it. The author writes both; never invent them.
+- `getNotes(section)` in `src/lib/articles.ts` lists them; `NoteIndex.astro` renders both list pages. `ArticleLayout.astro` picks notes or articles from the URL.
 
 ## Homepage
 

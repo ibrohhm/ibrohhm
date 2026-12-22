@@ -1,7 +1,7 @@
 ---
 import ArticlePagination from '../components/ArticlePagination.astro';
 import Tags from '../components/Tags.astro';
-import { formatDate, getArticles } from '../lib/articles';
+import { formatDate, getArticles, getNotes } from '../lib/articles';
 import Layout from './Layout.astro';
 
 interface Props {
@@ -15,8 +15,10 @@ const pageTitle = title ?? frontmatter?.title;
 const pageDescription = description ?? frontmatter?.description;
 const tags = frontmatter?.tags ?? [];
 
-const articles = getArticles();
-const currentSlug = Astro.url.pathname.split('/').filter(Boolean).pop();
+const segments = Astro.url.pathname.split('/').filter(Boolean);
+const section = segments[0] === 'technical' || segments[0] === 'growth' ? segments[0] : undefined;
+const articles = section ? getNotes(section) : getArticles();
+const currentSlug = segments.at(-1);
 const currentIndex = articles.findIndex((a) => a.slug === currentSlug);
 const current = currentIndex !== -1 ? articles[currentIndex] : undefined;
 const prev = currentIndex > 0 ? articles[currentIndex - 1] : null;
@@ -30,9 +32,10 @@ const buildsOn = current?.buildsOn ? articles.find((a) => a.slug === current.bui
 	ogType="article"
 	bodyClass="bg-grid bg-grid-fade"
 	monoFont
+	noindex={Boolean(section)}
 >
 	<main class="article">
-		<a class="back" href="/">← All articles</a>
+		<a class="back" href={section ? `/${section}` : '/'}>← {section ? `All ${section} notes` : 'All articles'}</a>
 		<Tags tags={tags} />
 		<h1>{pageTitle}</h1>
 		{pageDescription && <p class="standfirst">{pageDescription}</p>}
@@ -44,6 +47,7 @@ const buildsOn = current?.buildsOn ? articles.find((a) => a.slug === current.bui
 						{current.readingMinutes} min read
 					</span>
 					{buildsOn && <a href={buildsOn.url}>Builds on: {buildsOn.title} →</a>}
+					{current.source && <a href={current.source} target="_blank" rel="noopener noreferrer">Source ↗</a>}
 				</div>
 			)
 		}
@@ -115,6 +119,15 @@ const buildsOn = current?.buildsOn ? articles.find((a) => a.slug === current.bui
 		padding: 0;
 		font-style: italic;
 		color: var(--color-muted);
+	}
+
+	.article mark {
+		padding: 0.1em 0.25em;
+		border-radius: 4px;
+		background: color-mix(in oklch, var(--color-orange) 30%, transparent);
+		color: inherit;
+		box-decoration-break: clone;
+		-webkit-box-decoration-break: clone;
 	}
 
 	.article ul,

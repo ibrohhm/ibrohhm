@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getNotes, type NoteSection } from '../lib/articles';
+import ArticleIndex from './ArticleIndex.astro';
+
+interface Props {
+	section: NoteSection;
+	other: NoteSection;
+}
+
+const { section, other } = Astro.props;
+const labels = { technical: 'Technical notes', growth: 'Growth notes' };
+const notes = getNotes(section);
+---
+
+<Layout
+	title={`${labels[section]} — Syarif Ibrohim`}
+	description={labels[section]}
+	bodyClass="bg-grid bg-grid-fade"
+	noindex
+>
+	<main>
+		<ArticleIndex articles={notes} heading={labels[section]} headingLevel="h1" />
+		<div class="more">
+			{notes.length === 0 && <p>No notes yet.</p>}
+			<a href={`/${other}`}>{labels[other]} →</a>
+		</div>
+	</main>
+</Layout>
+
+<style>
+	.more {
+		width: min(760px, 100% - 40px);
+		margin: 1.5rem auto 0;
+		font-family: var(--font-body);
+		color: var(--color-body);
+	}
+
+	.more a {
+		font-weight: 500;
+		text-decoration: none;
+	}
+</style>

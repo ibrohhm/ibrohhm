@@ -1,6 +1,6 @@
 # Syarif Ibrohim
 
-Backend Engineer. Portfolio and technical writing, live at [syarifibrohim.me](https://syarifibrohim.me).
+Software Engineer. Portfolio and technical writing, live at [syarifibrohim.me](https://syarifibrohim.me).
 
 ## Links
 
@@ -12,6 +12,7 @@ Backend Engineer. Portfolio and technical writing, live at [syarifibrohim.me](ht
 
 Technical writing on backend engineering, resilience patterns, and observability — see [/articles](https://syarifibrohim.me/articles).
 
+- [From a month to a week: keeping vendor logic out of our business process](https://syarifibrohim.me/article/keeping-vendor-logic-out-of-business-process)
 - [Leading cross-team initiatives: clarity, RFC, and handling disagreement](https://syarifibrohim.me/article/leading-cross-team-initiatives)
 - [Building an autonomous agent team that replicates my engineering workflow](https://syarifibrohim.me/article/building-an-autonomous-agent-team)
 - [The dangers of high-cardinality labels in Prometheus](https://syarifibrohim.me/article/high-cardinality-labels-in-prometheus)
